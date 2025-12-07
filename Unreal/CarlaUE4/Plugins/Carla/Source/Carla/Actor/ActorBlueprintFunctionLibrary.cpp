@@ -896,6 +896,220 @@ void UActorBlueprintFunctionLibrary::MakeRadarDefinition(
   Success = CheckActorDefinition(Definition);
 }
 
+FActorDefinition UActorBlueprintFunctionLibrary::MakeHighFidelityRadarDefinition()
+{
+  FActorDefinition Definition;
+  bool Success;
+  MakeHighFidelityRadarDefinition(Success, Definition);
+  check(Success);
+  return Definition;
+}
+
+void UActorBlueprintFunctionLibrary::MakeHighFidelityRadarDefinition(
+    bool &Success,
+    FActorDefinition &Definition)
+{
+  FillIdAndTags(Definition, TEXT("sensor"), TEXT("other"), TEXT("highfidelityradar"));
+  AddVariationsForSensor(Definition);
+
+  
+  FActorVariation HorizontalFOV;
+  HorizontalFOV.Id = TEXT("horizontal_fov");
+  HorizontalFOV.Type = EActorAttributeType::Float;
+  HorizontalFOV.RecommendedValues = { TEXT("30") };
+  HorizontalFOV.bRestrictToRecommended = false;
+
+  FActorVariation VerticalFOV;
+  VerticalFOV.Id = TEXT("vertical_fov");
+  VerticalFOV.Type = EActorAttributeType::Float;
+  VerticalFOV.RecommendedValues = { TEXT("30") };
+  VerticalFOV.bRestrictToRecommended = false;
+
+  FActorVariation Range;
+  Range.Id = TEXT("range");
+  Range.Type = EActorAttributeType::Float;
+  Range.RecommendedValues = { TEXT("100") };
+  Range.bRestrictToRecommended = false;
+
+  FActorVariation MaxVelocity;
+  MaxVelocity.Id = TEXT("max_velocity");
+  MaxVelocity.Type = EActorAttributeType::Float;
+  MaxVelocity.RecommendedValues = { TEXT("100") };
+  MaxVelocity.bRestrictToRecommended = false;
+
+  FActorVariation MinVelocity;
+  MinVelocity.Id = TEXT("min_velocity");
+  MinVelocity.Type = EActorAttributeType::Float;
+  MinVelocity.RecommendedValues = { TEXT("-100") };
+  MinVelocity.bRestrictToRecommended = false;
+
+  FActorVariation HorizontalResolution;
+  HorizontalResolution.Id = TEXT("horizontal_resolution");
+  HorizontalResolution.Type = EActorAttributeType::Float;
+  HorizontalResolution.RecommendedValues = { TEXT("1") };
+  HorizontalResolution.bRestrictToRecommended = false;
+
+  FActorVariation VerticalResolution;
+  VerticalResolution.Id = TEXT("vertical_resolution");
+  VerticalResolution.Type = EActorAttributeType::Float;
+  VerticalResolution.RecommendedValues = { TEXT("1") };
+  VerticalResolution.bRestrictToRecommended = false;
+
+  FActorVariation RangeResolution;
+  RangeResolution.Id = TEXT("range_resolution");
+  RangeResolution.Type = EActorAttributeType::Float;
+  RangeResolution.RecommendedValues = { TEXT("5") };
+  RangeResolution.bRestrictToRecommended = false;
+
+  FActorVariation VelocityResolution;
+  VelocityResolution.Id = TEXT("velocity_resolution");
+  VelocityResolution.Type = EActorAttributeType::Float;
+  VelocityResolution.RecommendedValues = { TEXT("5") };
+  VelocityResolution.bRestrictToRecommended = false;
+
+
+  FActorVariation MaxPointCloudSize;
+  MaxPointCloudSize.Id = TEXT("max_pointcloud_size");
+  MaxPointCloudSize.Type = EActorAttributeType::Int;
+  MaxPointCloudSize.RecommendedValues = { TEXT("20000") };
+  MaxPointCloudSize.bRestrictToRecommended = false;
+
+  FActorVariation MeasurementFrequency;
+  MeasurementFrequency.Id = TEXT("measurement_frequency");
+  MeasurementFrequency.Type = EActorAttributeType::Float;
+  MeasurementFrequency.RecommendedValues = { TEXT("60") };
+  MeasurementFrequency.bRestrictToRecommended = false;
+
+  FActorVariation RayResolution;
+  RayResolution.Id = TEXT("ray_resolution");
+  RayResolution.Type = EActorAttributeType::Float;
+  RayResolution.RecommendedValues = { TEXT("1") };
+  RayResolution.bRestrictToRecommended = false;
+
+  FActorVariation RayAntiAliasing;
+  RayAntiAliasing.Id = TEXT("ray_anti_aliasing");
+  RayAntiAliasing.Type = EActorAttributeType::Int;
+  RayAntiAliasing.RecommendedValues = { TEXT("1") };
+  RayAntiAliasing.bRestrictToRecommended = false;
+
+  FActorVariation RayRebounceCount;
+  RayRebounceCount.Id = TEXT("ray_rebounce_count");
+  RayRebounceCount.Type = EActorAttributeType::Int;
+  RayRebounceCount.RecommendedValues = { TEXT("1") };
+  RayRebounceCount.bRestrictToRecommended = false;
+
+  FActorVariation DebugMode;
+  DebugMode.Id = TEXT("debug_mode");
+  DebugMode.Type = EActorAttributeType::Bool;
+  DebugMode.RecommendedValues = { TEXT("False") };
+  DebugMode.bRestrictToRecommended = false;
+
+  FActorVariation DTFTError;
+  DTFTError.Id = TEXT("dtft_error");
+  DTFTError.Type = EActorAttributeType::Bool;
+  DTFTError.RecommendedValues = { TEXT("True") };
+  DTFTError.bRestrictToRecommended = false;
+
+  FActorVariation ThermalNoise;
+  ThermalNoise.Id = TEXT("thermal_noise");
+  ThermalNoise.Type = EActorAttributeType::Bool;
+  ThermalNoise.RecommendedValues = { TEXT("True") };
+  ThermalNoise.bRestrictToRecommended = false;
+
+  FActorVariation ThermalNoiseMean;
+  ThermalNoiseMean.Id = TEXT("thermal_noise_mean");
+  ThermalNoiseMean.Type = EActorAttributeType::Float;
+  ThermalNoiseMean.RecommendedValues = { TEXT("0") };
+  ThermalNoiseMean.bRestrictToRecommended = false;
+
+  FActorVariation ThermalNoiseSTD;
+  ThermalNoiseSTD.Id = TEXT("thermal_noise_std");
+  ThermalNoiseSTD.Type = EActorAttributeType::Float;
+  ThermalNoiseSTD.RecommendedValues = { TEXT("1") };
+  ThermalNoiseSTD.bRestrictToRecommended = false;
+
+  FActorVariation CFAR_N_Neighbour;
+  CFAR_N_Neighbour.Id = TEXT("cfar_n_neighbor");
+  CFAR_N_Neighbour.Type = EActorAttributeType::Int;
+  CFAR_N_Neighbour.RecommendedValues = { TEXT("5") };
+  CFAR_N_Neighbour.bRestrictToRecommended = false;
+
+  FActorVariation CFAR_N_Region;
+  CFAR_N_Region.Id = TEXT("cfar_n_region");
+  CFAR_N_Region.Type = EActorAttributeType::Int;
+  CFAR_N_Region.RecommendedValues = { TEXT("5") };
+  CFAR_N_Region.bRestrictToRecommended = false;
+
+  FActorVariation SendCubic;
+  SendCubic.Id = TEXT("send_cubic");
+  SendCubic.Type = EActorAttributeType::Bool;
+  SendCubic.RecommendedValues = { TEXT("False") };
+  SendCubic.bRestrictToRecommended = false;
+
+  FActorVariation RCSInsteadOfPower;
+  RCSInsteadOfPower.Id = TEXT("rcs_instead_of_power");
+  RCSInsteadOfPower.Type = EActorAttributeType::Bool;
+  RCSInsteadOfPower.RecommendedValues = { TEXT("False") };
+  RCSInsteadOfPower.bRestrictToRecommended = false;
+
+  FActorVariation GetMetrics;
+  GetMetrics.Id = TEXT("get_metrics");
+  GetMetrics.Type = EActorAttributeType::Bool;
+  GetMetrics.RecommendedValues = { TEXT("False") };
+  GetMetrics.bRestrictToRecommended = false;
+
+  // Noise seed
+  FActorVariation NoiseSeed;
+  NoiseSeed.Id = TEXT("noise_seed");
+  NoiseSeed.Type = EActorAttributeType::Int;
+  NoiseSeed.RecommendedValues = { TEXT("0") };
+  NoiseSeed.bRestrictToRecommended = false;
+
+  FActorVariation ReturnMetric;
+  ReturnMetric.Id = TEXT("return_metrics");
+  ReturnMetric.Type = EActorAttributeType::Bool;
+  ReturnMetric.RecommendedValues = { TEXT("False") };
+  ReturnMetric.bRestrictToRecommended = false;
+
+  FActorVariation GainMeasurements;
+  GainMeasurements.Id = TEXT("gain_measurements");
+  GainMeasurements.Type = EActorAttributeType::String;
+  GainMeasurements.RecommendedValues = 
+      { TEXT("0.0, 100.0 & 40.0, 72.0 & 60.0, 36.0 & 0.0, 2.2 & 45.0, 6.2 & 60.0, 17.0") };
+  GainMeasurements.bRestrictToRecommended = false;
+
+  Definition.Variations.Append({
+    HorizontalFOV,
+    VerticalFOV,
+    Range,
+    MaxVelocity,
+    MinVelocity,
+    HorizontalResolution,
+    VerticalResolution,
+    RangeResolution,
+    VelocityResolution,
+    MaxPointCloudSize,
+    MeasurementFrequency,
+    RayResolution,
+    RayAntiAliasing,
+    RayRebounceCount,
+    DebugMode,
+    DTFTError,
+    ThermalNoise,
+    ThermalNoiseMean,
+    ThermalNoiseSTD,
+    CFAR_N_Neighbour,
+    CFAR_N_Region,
+    SendCubic,
+    RCSInsteadOfPower,
+    ReturnMetric,
+    GetMetrics,
+    NoiseSeed,
+    GainMeasurements});
+
+  Success = CheckActorDefinition(Definition);
+}
+
 FActorDefinition UActorBlueprintFunctionLibrary::MakeLidarDefinition(
     const FString &Id)
 {
@@ -1010,6 +1224,146 @@ void UActorBlueprintFunctionLibrary::MakeLidarDefinition(
   else {
     DEBUG_ASSERT(false);
   }
+
+  Success = CheckActorDefinition(Definition);
+}
+
+FActorDefinition UActorBlueprintFunctionLibrary::MakeSolidStateLidarDefinition()
+{
+  FActorDefinition Definition;
+  bool Success;
+  MakeSolidStateLidarDefinition(Success, Definition);
+  check(Success);
+  return Definition;
+}
+
+void UActorBlueprintFunctionLibrary::MakeSolidStateLidarDefinition(bool &Success,
+      FActorDefinition &Definition){
+  
+  FillIdAndTags(Definition, TEXT("sensor"), TEXT("lidar"), TEXT("solidstategpu"));
+  AddVariationsForSensor(Definition);
+    
+  FActorVariation Range;
+  Range.Id = TEXT("range");
+  Range.Type = EActorAttributeType::Float;
+  Range.RecommendedValues = { TEXT("250.0") };
+
+  FActorVariation HorizontalFOV;
+  HorizontalFOV.Id = TEXT("horizontal_fov");
+  HorizontalFOV.Type = EActorAttributeType::Float;
+  HorizontalFOV.RecommendedValues = { TEXT("120.0") };
+
+  FActorVariation VerticalFOV;
+  VerticalFOV.Id = TEXT("vertical_fov");
+  VerticalFOV.Type = EActorAttributeType::Float;
+  VerticalFOV.RecommendedValues = { TEXT("45.0") };
+
+  FActorVariation VerticalChannels;
+  VerticalChannels.Id = TEXT("vertical_channels");
+  VerticalChannels.Type = EActorAttributeType::Int;
+  VerticalChannels.RecommendedValues = { TEXT("128") };
+
+  FActorVariation HorizontalResolution;
+  HorizontalResolution.Id = TEXT("horizontal_resolution");
+  HorizontalResolution.Type = EActorAttributeType::Float;
+  HorizontalResolution.RecommendedValues = { TEXT("0.1") };
+
+  FActorVariation XStandardDeviation;
+  XStandardDeviation.Id = TEXT("x_standard_deviation");
+  XStandardDeviation.Type = EActorAttributeType::Float;
+  XStandardDeviation.RecommendedValues = { TEXT("0.5") };
+
+  FActorVariation YStandardDeviation;
+  YStandardDeviation.Id = TEXT("y_standard_deviation");
+  YStandardDeviation.Type = EActorAttributeType::Float;
+  YStandardDeviation.RecommendedValues = { TEXT("0.3") };
+
+  FActorVariation ZStandardDeviation;
+  ZStandardDeviation.Id = TEXT("z_standard_deviation");
+  ZStandardDeviation.Type = EActorAttributeType::Float;
+  ZStandardDeviation.RecommendedValues = { TEXT("0.3") };
+
+  FActorVariation ScanPatternPath;
+  ScanPatternPath.Id = TEXT("scan_pattern_path");
+  ScanPatternPath.Type = EActorAttributeType::String;
+  ScanPatternPath.RecommendedValues = { TEXT("") };  
+  
+  FActorVariation ScanPatternOutput;
+  ScanPatternOutput.Id = TEXT("scan_pattern_output");
+  ScanPatternOutput.Type = EActorAttributeType::String;
+  ScanPatternOutput.RecommendedValues = { TEXT("") };
+
+  Definition.Variations.Append({
+    Range,
+    HorizontalFOV,
+    VerticalFOV,
+    VerticalChannels,
+    HorizontalResolution,
+    XStandardDeviation,
+    YStandardDeviation,
+    ZStandardDeviation,
+    ScanPatternPath,
+    ScanPatternOutput
+  });
+
+  Success = CheckActorDefinition(Definition);
+}
+
+
+FActorDefinition UActorBlueprintFunctionLibrary::MakeMechanicalLidarDefinition()
+{
+  FActorDefinition Definition;
+  bool Success;
+  MakeMechanicalLidarDefinition(Success, Definition);
+  check(Success);
+  return Definition;
+}
+
+void UActorBlueprintFunctionLibrary::MakeMechanicalLidarDefinition(bool &Success,
+      FActorDefinition &Definition){
+  
+  FillIdAndTags(Definition, TEXT("sensor"), TEXT("lidar"), TEXT("mechanicalgpu"));
+  AddVariationsForSensor(Definition);
+    
+  FActorVariation Range;
+  Range.Id = TEXT("range");
+  Range.Type = EActorAttributeType::Float;
+  Range.RecommendedValues = { TEXT("250.0") };
+
+  FActorVariation HorizontalFOV;
+  HorizontalFOV.Id = TEXT("horizontal_fov");
+  HorizontalFOV.Type = EActorAttributeType::Float;
+  HorizontalFOV.RecommendedValues = { TEXT("360.0") };
+
+  FActorVariation VerticalFOV;
+  VerticalFOV.Id = TEXT("vertical_fov");
+  VerticalFOV.Type = EActorAttributeType::Float;
+  VerticalFOV.RecommendedValues = { TEXT("45.0") };
+
+  FActorVariation VerticalChannels;
+  VerticalChannels.Id = TEXT("vertical_channels");
+  VerticalChannels.Type = EActorAttributeType::Int;
+  VerticalChannels.RecommendedValues = { TEXT("128") };
+
+  FActorVariation HorizontalResolution;
+  HorizontalResolution.Id = TEXT("horizontal_resolution");
+  HorizontalResolution.Type = EActorAttributeType::Float;
+  HorizontalResolution.RecommendedValues = { TEXT("0.1") };
+
+
+  FActorVariation RotationFrequency;
+  RotationFrequency.Id = TEXT("rotation_frequency");
+  RotationFrequency.Type = EActorAttributeType::Float;
+  RotationFrequency.RecommendedValues = { TEXT("10.0") };
+
+  Definition.Variations.Append({
+    Range,
+    HorizontalFOV,
+    VerticalFOV,
+    VerticalChannels,
+    HorizontalResolution,
+    RotationFrequency
+  });
 
   Success = CheckActorDefinition(Definition);
 }
@@ -1676,6 +2030,51 @@ void UActorBlueprintFunctionLibrary::SetLidar(
       RetrieveActorAttributeToFloat("noise_stddev", Description.Variations, Lidar.NoiseStdDev);
 }
 
+
+void UActorBlueprintFunctionLibrary::SetSolidStateLidar(const FActorDescription &Description,
+    ASolidStateLidar *SolidStateLidar)
+{
+  SolidStateLidar->SetHorizontalFOV(
+      RetrieveActorAttributeToFloat("horizontal_fov", Description.Variations, 120.0f));
+  SolidStateLidar->SetVerticalFOV(
+      RetrieveActorAttributeToFloat("vertical_fov", Description.Variations, 45.0f));
+  SolidStateLidar->SetVerticalLayerCount(
+      RetrieveActorAttributeToInt("vertical_channels", Description.Variations, 128));
+  SolidStateLidar->SetHorizontalResolution(
+      RetrieveActorAttributeToFloat("horizontal_resolution", Description.Variations, 0.1f));
+  SolidStateLidar->SetRange(
+      RetrieveActorAttributeToFloat("range", Description.Variations, 250.0f));
+  SolidStateLidar->SetXStandardDeviation(
+      RetrieveActorAttributeToFloat("x_standard_deviation", Description.Variations, 0.05f));
+  SolidStateLidar->SetYStandardDeviation(
+      RetrieveActorAttributeToFloat("y_standard_deviation", Description.Variations, 0.03f));
+  SolidStateLidar->SetZStandardDeviation(
+      RetrieveActorAttributeToFloat("z_standard_deviation", Description.Variations, 0.03f));
+  SolidStateLidar->SetScanPatternFolder(
+      RetrieveActorAttributeToString("scan_pattern_path", Description.Variations, ""));
+  SolidStateLidar->SetScanPatternOutput(
+      RetrieveActorAttributeToString("scan_pattern_output", Description.Variations, ""));
+}
+
+
+void UActorBlueprintFunctionLibrary::SetMechanicalLidar(const FActorDescription &Description,
+    AMechanicalLidar *MechanicalLidar)
+{
+
+  MechanicalLidar->SetHorizontalFOV(
+      RetrieveActorAttributeToFloat("horizontal_fov", Description.Variations, 120.0f));
+  MechanicalLidar->SetVerticalFOV(
+      RetrieveActorAttributeToFloat("vertical_fov", Description.Variations, 45.0f));
+  MechanicalLidar->SetVerticalLayerCount(
+      RetrieveActorAttributeToInt("vertical_channels", Description.Variations, 128));
+  MechanicalLidar->SetHorizontalResolution(
+      RetrieveActorAttributeToFloat("horizontal_resolution", Description.Variations, 0.1f));
+  MechanicalLidar->SetRange(
+      RetrieveActorAttributeToFloat("range", Description.Variations, 250.0f));
+  MechanicalLidar->SetRotationFrequency(
+      RetrieveActorAttributeToFloat("rotation_frequency", Description.Variations, 10.0f));
+}
+
 void UActorBlueprintFunctionLibrary::SetGnss(
     const FActorDescription &Description,
     AGnssSensor *Gnss)
@@ -1762,5 +2161,75 @@ void UActorBlueprintFunctionLibrary::SetRadar(
   Radar->SetPointsPerSecond(
       RetrieveActorAttributeToInt("points_per_second", Description.Variations, 1500));
 }
+
+void UActorBlueprintFunctionLibrary::SetHighFidelityRadar(
+    const FActorDescription &Description,
+    AHighFidelityRadar *HighFidelityRadar)
+{
+  CARLA_ABFL_CHECK_ACTOR(HighFidelityRadar);
+  constexpr float TO_CENTIMETERS = 1e2;
+
+  if (Description.Variations.Contains("noise_seed"))
+  {
+    HighFidelityRadar->SetSeed(
+      RetrieveActorAttributeToInt("noise_seed", Description.Variations, 0));
+  }
+  else
+  {
+    HighFidelityRadar->SetSeed(HighFidelityRadar->GetRandomEngine()->GenerateRandomSeed());
+  }
+
+  HighFidelityRadar->SetHorizontalFOV(
+      RetrieveActorAttributeToFloat("horizontal_fov", Description.Variations, 120.0f));
+  HighFidelityRadar->SetVerticalFOV(
+      RetrieveActorAttributeToFloat("vertical_fov", Description.Variations, 30.0f));
+  HighFidelityRadar->SetRange(
+      RetrieveActorAttributeToFloat("range", Description.Variations, 100.0f) * TO_CENTIMETERS);
+  HighFidelityRadar->SetMaxVelocity(
+      RetrieveActorAttributeToFloat("max_velocity", Description.Variations, 100.0f) * TO_CENTIMETERS);
+  HighFidelityRadar->SetMinVelocity(
+      RetrieveActorAttributeToFloat("min_velocity", Description.Variations, -100.0f) * TO_CENTIMETERS);
+  HighFidelityRadar->SetHorizontalResolution(
+      RetrieveActorAttributeToFloat("horizontal_resolution", Description.Variations, 1.0f));
+  HighFidelityRadar->SetVerticalResolution(
+      RetrieveActorAttributeToFloat("vertical_resolution", Description.Variations, 1.0f));
+  HighFidelityRadar->SetRangeResolution(
+      RetrieveActorAttributeToFloat("range_resolution", Description.Variations, 5.0f) * TO_CENTIMETERS);
+  HighFidelityRadar->SetVelocityResolution(
+      RetrieveActorAttributeToFloat("velocity_resolution", Description.Variations, 5.0f) * TO_CENTIMETERS);
+  HighFidelityRadar->SetMaxPointCloudSize(
+      RetrieveActorAttributeToInt("max_pointcloud_size", Description.Variations, 20000));
+  HighFidelityRadar->SetMeasurementFrequency(
+      RetrieveActorAttributeToFloat("measurement_frequency", Description.Variations, 60.0f));
+  HighFidelityRadar->SetRayResolution(
+      RetrieveActorAttributeToFloat("ray_resolution", Description.Variations, 1.0f));
+  HighFidelityRadar->SetRayAntiAliasing(
+      RetrieveActorAttributeToInt("ray_anti_aliasing", Description.Variations, 1));
+  HighFidelityRadar->SetRayRebounces(
+      RetrieveActorAttributeToInt("ray_reflection_count", Description.Variations, 1));
+  HighFidelityRadar->SetDebugMode(
+      RetrieveActorAttributeToBool("debug_mode", Description.Variations, false));
+  HighFidelityRadar->SetDTFTError(
+      RetrieveActorAttributeToBool("dtft_error", Description.Variations, true));
+  HighFidelityRadar->ApplyThermalNoise(
+      RetrieveActorAttributeToBool("thermal_noise", Description.Variations, false));
+  HighFidelityRadar->SetThermalNoiseMean(
+      RetrieveActorAttributeToFloat("thermal_noise_mean", Description.Variations, 0));
+  HighFidelityRadar->SetThermalNoiseSTD(
+      RetrieveActorAttributeToFloat("thermal_noise_std", Description.Variations, 1));
+  HighFidelityRadar->SetCFARNeighborhood(
+      RetrieveActorAttributeToInt("cfar_n_neighbor", Description.Variations, 1));
+  HighFidelityRadar->SetCFARRegion(
+      RetrieveActorAttributeToInt("cfar_n_region", Description.Variations, 1));
+  HighFidelityRadar->SetSendCubic(
+      RetrieveActorAttributeToBool("send_cubic", Description.Variations, false));
+  HighFidelityRadar->SetRCSInsteadOfIntensity(
+      RetrieveActorAttributeToBool("rcs_instead_of_power", Description.Variations, false));
+  HighFidelityRadar->SetRadarGainMeasurements(
+      RetrieveActorAttributeToString("gain_measurements", Description.Variations, TEXT("[0.0f, 0.0f, 1.0f]")));
+  HighFidelityRadar->SetReturnMetrics(
+      RetrieveActorAttributeToBool("return_metrics", Description.Variations, true));
+}
+
 
 #undef CARLA_ABFL_CHECK_ACTOR

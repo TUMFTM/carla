@@ -140,16 +140,28 @@ fi
 # -- Download Houdini Plugin for Unreal Engine ---------------------------------
 # ==============================================================================
 
-HOUDINI_PLUGIN_REPO=https://github.com/sideeffects/HoudiniEngineForUnreal.git
-HOUDINI_PLUGIN_PATH=Plugins/HoudiniEngine
-HOUDINI_PLUGIN_COMMIT=55b6a16cdf274389687fce3019b33e3b6e92a914
-HOUDINI_PATCH=${CARLA_UTIL_FOLDER}/Patches/houdini_patch.txt
-if [[ ! -d ${HOUDINI_PLUGIN_PATH} ]] ; then
-  git clone ${HOUDINI_PLUGIN_REPO} ${HOUDINI_PLUGIN_PATH}
-  pushd ${HOUDINI_PLUGIN_PATH} >/dev/null
-  git checkout ${HOUDINI_PLUGIN_COMMIT}
-  git apply ${HOUDINI_PATCH}
-  popd >/dev/null
+# Allow disabling Houdini plugin in non-interactive environments.
+# Set CARLA_ENABLE_HOUDINI=false to skip cloning and patching the plugin.
+CARLA_ENABLE_HOUDINI_DEFAULT=true
+CARLA_ENABLE_HOUDINI=${CARLA_ENABLE_HOUDINI:-$CARLA_ENABLE_HOUDINI_DEFAULT}
+
+if [ "${CARLA_ENABLE_HOUDINI}" = "true" ]; then
+  HOUDINI_PLUGIN_REPO=https://github.com/sideeffects/HoudiniEngineForUnreal.git
+  HOUDINI_PLUGIN_PATH=Plugins/HoudiniEngine
+  HOUDINI_PLUGIN_COMMIT=55b6a16cdf274389687fce3019b33e3b6e92a914
+  HOUDINI_PATCH=${CARLA_UTIL_FOLDER}/Patches/houdini_patch.txt
+  if [[ ! -d ${HOUDINI_PLUGIN_PATH} ]] ; then
+    # Avoid any interactive git prompts
+    export GIT_TERMINAL_PROMPT=0
+    export GIT_ASKPASS=echo
+    git clone ${HOUDINI_PLUGIN_REPO} ${HOUDINI_PLUGIN_PATH}
+    pushd ${HOUDINI_PLUGIN_PATH} >/dev/null
+    git checkout ${HOUDINI_PLUGIN_COMMIT}
+    git apply ${HOUDINI_PATCH}
+    popd >/dev/null
+  fi
+else
+  log "Skipping Houdini plugin (CARLA_ENABLE_HOUDINI=false)."
 fi
 
 # ==============================================================================

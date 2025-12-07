@@ -53,23 +53,38 @@ namespace data {
     public:
       geom::Location point;
       float intensity;
+      uint8_t return_type = 0;
+      uint16_t channel = 1;
+      float azimuth;
+      float elevation;
+      float distance;
+      uint32_t nanoseconds = 0;
 
       LidarDetection() :
-          point(0.0f, 0.0f, 0.0f), intensity{0.0f} { }
-      LidarDetection(float x, float y, float z, float intensity) :
-          point(x, y, z), intensity{intensity} { }
-      LidarDetection(geom::Location p, float intensity) :
-          point(p), intensity{intensity} { }
+          point(0.0f, 0.0f, 0.0f), intensity{0.0f}, azimuth{0.0}, elevation{0.0}, distance{1.0} { }
+      LidarDetection(float x, float y, float z, float intensity, float azimuth, float elevation, float distance) :
+          point(x, y, z), intensity{intensity}, azimuth{azimuth}, elevation{elevation}, distance{distance} { }
+      LidarDetection(geom::Location p, float intensity, float azimuth, float elevation, float distance) :
+          point(p), intensity{intensity}, azimuth{azimuth}, elevation{elevation}, distance{distance} { }
 
       void WritePlyHeaderInfo(std::ostream& out) const{
         out << "property float32 x\n" \
           "property float32 y\n" \
           "property float32 z\n" \
-          "property float32 I";
+          "property float32 I\n" \
+          "property uint8 return_type\n" \
+          "property uint16 channel\n" \
+          "property float32 azimuth\n" \
+          "property float32 elevation\n" \
+          "property float32 distance\n" \
+          "property uint32 nanoseconds\n";
       }
 
       void WriteDetection(std::ostream& out) const{
-        out << point.x << ' ' << point.y << ' ' << point.z << ' ' << intensity;
+        out << point.x << ' ' << point.y << ' ' << point.z << ' ' << intensity
+        << static_cast<uint32_t>(return_type) << ' ' << channel << ' '
+        << azimuth << ' ' << elevation << ' ' << distance << ' '
+        << nanoseconds;
       }
   };
 
@@ -92,7 +107,7 @@ namespace data {
           std::accumulate(points_per_channel.begin(), points_per_channel.end(), 0));
 
       _points.clear();
-      _points.reserve(total_points * 4);
+      _points.reserve(total_points * 10);
     }
 
     void WritePointSync(LidarDetection &detection) {
@@ -100,6 +115,12 @@ namespace data {
       _points.emplace_back(detection.point.y);
       _points.emplace_back(detection.point.z);
       _points.emplace_back(detection.intensity);
+      _points.emplace_back(detection.return_type);
+      _points.emplace_back(detection.channel);
+      _points.emplace_back(detection.azimuth);
+      _points.emplace_back(detection.elevation);
+      _points.emplace_back(detection.distance);
+      _points.emplace_back(detection.nanoseconds);
     }
 
     virtual void WritePointSync(SemanticLidarDetection &detection) {

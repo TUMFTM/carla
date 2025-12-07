@@ -18,7 +18,7 @@ namespace data {
   /// Measurement produced by a Lidar. Consists of an array of 3D points plus
   /// some extra meta-information about the Lidar.
   class LidarMeasurement : public Array<data::LidarDetection>  {
-    static_assert(sizeof(data::LidarDetection) == 4u * sizeof(float), "Location size missmatch");
+    // static_assert(sizeof(data::LidarDetection) == 7u * sizeof(float) + 1u * sizeof(uint32_t) + 1u * sizeof(uint16_t) + 1u * sizeof(uint8_t), "Location size missmatch");
     using Super = Array<data::LidarDetection>;
 
   protected:

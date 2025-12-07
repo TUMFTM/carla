@@ -13,6 +13,9 @@
 #include "Carla/Actor/VehicleParameters.h"
 #include "Carla/Sensor/GnssSensor.h"
 #include "Carla/Sensor/Radar.h"
+#include "Carla/Sensor/HighFidelityRadar.h"
+#include "Carla/Sensor/SolidStateLidar.h"
+#include "Carla/Sensor/MechanicalLidar.h"
 #include "Carla/Sensor/InertialMeasurementUnit.h"
 
 #include "Kismet/BlueprintFunctionLibrary.h"
@@ -87,6 +90,22 @@ public:
       bool &Success,
       FActorDefinition &Definition);
 
+
+  static FActorDefinition MakeSolidStateLidarDefinition();
+
+  UFUNCTION(Category = "Carla Actor", BlueprintCallable)
+  static void MakeSolidStateLidarDefinition(
+      bool &Success,
+      FActorDefinition &Definition);
+      
+      
+  static FActorDefinition MakeMechanicalLidarDefinition();
+
+  UFUNCTION(Category = "Carla Actor", BlueprintCallable)
+  static void MakeMechanicalLidarDefinition(
+      bool &Success,
+      FActorDefinition &Definition);
+
   static FActorDefinition MakeGnssDefinition();
 
   UFUNCTION(Category = "Carla Actor", BlueprintCallable)
@@ -105,6 +124,13 @@ public:
 
   UFUNCTION(Category = "Carla Actor", BlueprintCallable)
   static void MakeRadarDefinition(
+      bool &Success,
+      FActorDefinition &Definition);
+
+  static FActorDefinition MakeHighFidelityRadarDefinition();
+
+  UFUNCTION(Category = "Carla Actor", BlueprintCallable)
+  static void MakeHighFidelityRadarDefinition(
       bool &Success,
       FActorDefinition &Definition);
 
@@ -221,9 +247,16 @@ public:
 
   static void SetLidar(const FActorDescription &Description, FLidarDescription &Lidar);
 
+  static void SetSolidStateLidar(const FActorDescription &Description, ASolidStateLidar *SolidStateLidar);
+  
+  static void SetMechanicalLidar(const FActorDescription &Description, AMechanicalLidar *MechanicalLidar);
+
   static void SetGnss(const FActorDescription &Description, AGnssSensor *Gnss);
 
   static void SetIMU(const FActorDescription &Description, AInertialMeasurementUnit *IMU);
 
   static void SetRadar(const FActorDescription &Description, ARadar *Radar);
+  
+  static void SetHighFidelityRadar(const FActorDescription &Description, AHighFidelityRadar *HighFidelityRadar);
+
 };

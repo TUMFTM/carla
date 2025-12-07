@@ -98,4 +98,12 @@ else
   download_content
 fi
 
+################################################################################
+# Updates CARLA content with TUM assets.
+################################################################################
+
+TUM_CONTENT_DIR="$SCRIPT_DIR/Unreal/TUM_Content"
+tar -xf "$TUM_CONTENT_DIR/EDGAR_T7_Carla.tar.gz" -C "$CONTENT_FOLDER/"
+
 popd >/dev/null
+

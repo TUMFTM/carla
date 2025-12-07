@@ -10,6 +10,8 @@
 
 #include <fstream>
 #include <iostream>
+#include <vector>
+#include <cstdint>
 #include <string>
 #include <sys/stat.h>
 

@@ -19,9 +19,11 @@
 #include <carla/sensor/data/SemanticLidarMeasurement.h>
 #include <carla/sensor/data/GnssMeasurement.h>
 #include <carla/sensor/data/RadarMeasurement.h>
+#include <carla/sensor/data/HighFidelityRadarMeasurement.h>
 #include <carla/sensor/data/DVSEventArray.h>
 
 #include <carla/sensor/data/RadarData.h>
+#include <carla/sensor/data/HighFidelityRadarData.h>
 
 #include <boost/python/suite/indexing/vector_indexing_suite.hpp>
 
@@ -118,6 +120,13 @@ namespace data {
         << ')';
     return out;
   }
+  std::ostream &operator<<(std::ostream &out, const HighFidelityRadarMeasurement &meas) {
+    out << "HighFidelityRadarMeasurement(frame=" << std::to_string(meas.GetFrame())
+        << ", timestamp=" << std::to_string(meas.GetTimestamp())
+        << ", point_count=" << std::to_string(meas.GetDetectionAmount())
+        << ')';
+    return out;
+  }
 
   std::ostream &operator<<(std::ostream &out, const DVSEvent &event) {
     out << "Event(x=" << std::to_string(event.x)
@@ -142,6 +151,16 @@ namespace data {
         << ", azimuth=" << std::to_string(det.azimuth)
         << ", altitude=" << std::to_string(det.altitude)
         << ", depth=" << std::to_string(det.depth)
+        << ')';
+    return out;
+  }
+
+  std::ostream &operator<<(std::ostream &out, const HighFidelityRadarDetection &det) {
+    out << "HighFidelityRadarDetection(velocity=" << std::to_string(det.velocity)
+        << ", azimuth=" << std::to_string(det.azimuth)
+        << ", altitude=" << std::to_string(det.altitude)
+        << ", depth=" << std::to_string(det.depth)
+        << ", intensity=" << std::to_string(det.intensity)
         << ')';
     return out;
   }
@@ -522,6 +541,33 @@ void export_sensor_data() {
     .def(self_ns::str(self_ns::self))
   ;
 
+  class_<csd::HighFidelityRadarMeasurement, bases<cs::SensorData>, boost::noncopyable, 
+      boost::shared_ptr<csd::HighFidelityRadarMeasurement>>("HighFidelityRadarMeasurement", no_init)
+    .add_property("raw_data", &GetRawDataAsBuffer<csd::HighFidelityRadarMeasurement>)
+    .def("get_detection_count", &csd::HighFidelityRadarMeasurement::GetDetectionAmount)
+    .def("__len__", &csd::HighFidelityRadarMeasurement::size)
+    .def("__iter__", iterator<csd::HighFidelityRadarMeasurement>())
+    .def("__getitem__", +[](const csd::HighFidelityRadarMeasurement &self, size_t pos) -> csd::HighFidelityRadarDetection {
+      return self.at(pos);
+    })
+    .def("__setitem__", +[](csd::HighFidelityRadarMeasurement &self, size_t pos, const csd::HighFidelityRadarDetection &detection) {
+      self.at(pos) = detection;
+    })
+    .def(self_ns::str(self_ns::self))
+  ;
+
+  class_<csd::HighFidelityRadarDetection>("HighFidelityRadarDetection")
+    .def_readwrite("velocity", &csd::HighFidelityRadarDetection::velocity)
+    .def_readwrite("azimuth", &csd::HighFidelityRadarDetection::azimuth)
+    .def_readwrite("altitude", &csd::HighFidelityRadarDetection::altitude)
+    .def_readwrite("depth", &csd::HighFidelityRadarDetection::depth)
+    .def_readwrite("intensity", &csd::HighFidelityRadarDetection::intensity)
+    .def_readwrite("tag", &csd::HighFidelityRadarDetection::tag)
+    .def_readwrite("direct_hit", &csd::HighFidelityRadarDetection::direct_hit)
+    .def(self_ns::str(self_ns::self))
+  ;
+  
+
   class_<csd::RadarDetection>("RadarDetection")
     .def_readwrite("velocity", &csd::RadarDetection::velocity)
     .def_readwrite("azimuth", &csd::RadarDetection::azimuth)
@@ -533,6 +579,12 @@ void export_sensor_data() {
   class_<csd::LidarDetection>("LidarDetection")
     .def_readwrite("point", &csd::LidarDetection::point)
     .def_readwrite("intensity", &csd::LidarDetection::intensity)
+    .def_readwrite("return_type", &csd::LidarDetection::return_type)
+    .def_readwrite("channel", &csd::LidarDetection::channel)
+    .def_readwrite("azimuth", &csd::LidarDetection::azimuth)
+    .def_readwrite("elevation", &csd::LidarDetection::elevation)
+    .def_readwrite("distance", &csd::LidarDetection::distance)
+    .def_readwrite("nanoseconds", &csd::LidarDetection::nanoseconds)
     .def(self_ns::str(self_ns::self))
   ;
 

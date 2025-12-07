@@ -21,7 +21,6 @@ class CARLA_API ASceneCaptureCamera : public AShaderBasedSensor
 
 public:
 
-
   static FActorDefinition GetSensorDefinition();
 
   ASceneCaptureCamera(const FObjectInitializer &ObjectInitializer);
@@ -39,4 +38,5 @@ protected:
   virtual void OnLastClientDisconnected() override;
 
 private:
+  
 };
